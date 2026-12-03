@@ -19,18 +19,19 @@ public class ProductIndexer {
 
     private final ProductRepository productRepository;
     private final ProductSearchRepository searchRepository;
-    private final ProductEnrichService productEnrichService;
+    private final ProductEnrichService enrichService;
 
-    @Async                                                                  // ★ 요청 스레드에서 분리 — 없으면 등록 응답이 LLM을 기다린다
+    @Async                                                                  // ★ 요청 스레드에서 분리 — 없으면 등록 응답이 LLM을 기다린다 (@EnableAsync 필요)
     @TransactionalEventListener(phase = TransactionPhase.AFTER_COMMIT)      // ★ 커밋 성공 후에만 실행
     @Transactional(propagation = Propagation.REQUIRES_NEW, readOnly = true) // 커밋된 tx는 끝났으므로 새 tx로 조회
     public void handle(ProductChangedEvent event) {
         try {
             productRepository.findById(event.productId())
                 .ifPresent(product -> {
-                    var enriched = productEnrichService.enrich(product);
-                    searchRepository.save(ProductDocument.from(product, enriched.attributes(), enriched.embedding()));
-                    log.info("색인 완료 productId={}", event.productId());
+                    var enriched = enrichService.enrich(product);
+                    searchRepository.save(
+                        ProductDocument.from(product, enriched.attributes(), enriched.embedding()));
+                    log.info("AI 색인 완료 productId={}", product.getId());
                 });
 
         } catch (Exception e) {

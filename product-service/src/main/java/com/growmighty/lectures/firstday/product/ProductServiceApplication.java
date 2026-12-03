@@ -4,7 +4,7 @@ import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.scheduling.annotation.EnableAsync;
 
-@EnableAsync   // ProductIndexer의 @Async 활성화 — 색인(LLM 호출)을 요청 스레드 밖에서 실행
+@EnableAsync   // ★ 없으면 @Async는 조용히 무시되고 동기로 실행됩니다
 @SpringBootApplication(scanBasePackages = {
     "com.growmighty.lectures.firstday.product",
     "com.growmighty.lectures.firstday.common"   // 이게 없으면 GlobalExceptionHandler가 빈으로 안 뜬다
