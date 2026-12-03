@@ -5,6 +5,7 @@ import com.growmighty.lectures.firstday.product.domain.ProductRepository;
 import com.growmighty.lectures.firstday.product.infrastructure.ai.ProductEnrichService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.scheduling.annotation.Async;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
@@ -20,6 +21,7 @@ public class ProductIndexer {
     private final ProductSearchRepository searchRepository;
     private final ProductEnrichService productEnrichService;
 
+    @Async                                                                  // ★ 요청 스레드에서 분리 — 없으면 등록 응답이 LLM을 기다린다
     @TransactionalEventListener(phase = TransactionPhase.AFTER_COMMIT)      // ★ 커밋 성공 후에만 실행
     @Transactional(propagation = Propagation.REQUIRES_NEW, readOnly = true) // 커밋된 tx는 끝났으므로 새 tx로 조회
     public void handle(ProductChangedEvent event) {

@@ -24,9 +24,9 @@
 | API | `ProductSearchController` | `/products/search`, `/semantic`, `/hybrid` |
 
 ```http
-GET http://localhost:8081/products/search?keyword=하객룩 원피스
-GET http://localhost:8081/products/search/semantic?keyword=하객룩 원피스
-GET http://localhost:8081/products/search/hybrid?keyword=하객룩 원피스
+GET http://localhost:8081/products/search?keyword=결혼식 하객룩
+GET http://localhost:8081/products/search/semantic?keyword=결혼식 하객룩
+GET http://localhost:8081/products/search/hybrid?keyword=결혼식 하객룩
 GET http://localhost:8081/products/search/hybrid?keyword=MX Master 3S
 ```
 
