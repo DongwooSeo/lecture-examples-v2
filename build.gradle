@@ -15,7 +15,7 @@ allprojects {
 
 // (루트 build.gradle — 직접 추가)
 ext {
-    springAiVersion = '2.0.0'   // ★ Boot 4.x 호환은 Spring AI 2.x 라인 — 최신 버전은 Maven Central에서 확인
+    springAiVersion = '2.0.0'      // ★ Boot 4.x 호환은 Spring AI 2.x 라인 — 반드시 2.0.0 GA 이상 (마일스톤 버전에는 think 프로퍼티가 없음)
 }
 
 subprojects {
