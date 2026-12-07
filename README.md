@@ -24,7 +24,7 @@
 | 12/02 (수) | 검색 ② Elasticsearch | `lectures/elasticsearch/step1` | HW12 검색 챌린지 · HW14 ⭐ Outbox (`homework/search-outbox`) |
 | 12/03 (목) | 검색 ③ / AI ① Spring AI | `lectures/elasticsearch/step1-done` | — (12/04 오후 평가 1회차) |
 | 12/07 (월) | AI ② 검색에 AI 통합 | `lectures/ai/step1` | HW15 검색 비교 보고서 (`ai/step1-done` README) |
-| 12/08 (화) | AI ③ RAG · SSE | `lectures/ai/step2` | HW16 (선택) · HW17 근거 상품 (`homework/ai-2`) |
+| 12/08 (화) | AI ③ RAG · SSE | `lectures/ai/step3` | HW16 (선택) · HW17 근거 상품 (`homework/ai-2`) |
 | 12/10 (목) | AI ④ LLM 운영 / 세미 프로젝트 킥오프 | — | — |
 
 > 과제 브랜치 `homework/<id>` 에는 과제 README 와 **검증 테스트**(시작할 때는 실패, 다 하면 통과)가 들어 있습니다.
