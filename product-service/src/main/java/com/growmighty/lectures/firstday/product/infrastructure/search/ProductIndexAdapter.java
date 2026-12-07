@@ -20,7 +20,7 @@ import java.util.List;
 public class ProductIndexAdapter implements ProductIndexPort {
 
     private final ProductSearchRepository searchRepository;
-    private final ProductEnrichService productEnrichService;
+    private final ProductEnrichService enrichService;
 
     @Override
     public void indexAll(List<Product> products) {
@@ -28,9 +28,9 @@ public class ProductIndexAdapter implements ProductIndexPort {
 
         List<ProductDocument> docs = new ArrayList<>();
         int done = 0;
-        for (Product product : products) {
-            var enriched = productEnrichService.enrich(product);
-            docs.add(ProductDocument.from(product, enriched.attributes(), enriched.embedding()));
+        for (Product p : products) {
+            var enriched = enrichService.enrich(p);
+            docs.add(ProductDocument.from(p, enriched.attributes(), enriched.embedding()));
             if (++done % 10 == 0) {
                 log.info("백필 진행 {}/{} ({}초 경과)", done, products.size(),
                     (System.currentTimeMillis() - start) / 1000);
