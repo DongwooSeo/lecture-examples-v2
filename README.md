@@ -52,4 +52,4 @@ GET http://localhost:8081/products/search/hybrid?keyword=MX Master 3S
 
 > 막히면 `lectures/ai/step1-done` 브랜치와 `git diff`로 비교해 봐도 괜찮습니다. 단, **왜 그렇게 바뀌었는지 설명할 수 있어야** 합니다.
 
-> 다음 AI ③ (RAG · SSE 스트리밍) 수업은 `lectures/ai/step2` 에서 시작합니다.
+> 다음 AI ③ (RAG · SSE 스트리밍) 수업은 `lectures/ai/step3` 에서 시작합니다.
